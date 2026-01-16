@@ -9,7 +9,12 @@ class Hero(db.Model):
     name = db.Column(db.String(80), nullable=False)
     super_name = db.Column(db.String(80), nullable=False)
 
-    powers = db.relationship("HeroPower", back_populates="hero")
+    powers = db.relationship(
+        "HeroPower",
+        back_populates="hero",
+        cascade="all, delete-orphan"
+    )
+
 
 class Power(db.Model):
     __tablename__ = "powers"
@@ -18,7 +23,12 @@ class Power(db.Model):
     name = db.Column(db.String(80), nullable=False)
     description = db.Column(db.String(200))
 
-    heroes = db.relationship("HeroPower", back_populates="power")
+    heroes = db.relationship(
+        "HeroPower",
+        back_populates="power",
+        cascade="all, delete-orphan"
+    )
+
 
 class HeroPower(db.Model):
     __tablename__ = "hero_powers"
